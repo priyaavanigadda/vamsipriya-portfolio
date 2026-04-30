@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <title>Vamsi Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo" data-aos="zoom-in" data-aos-duration="1000">
+            <span>Vamsi Priya A</span>
+        </div>
+
+        <div class="links">
+            <div class="link"><a href="#" onclick="loadContent('home')">Home</a></div>
+            <div class="link"><a href="#" onclick="loadContent('about')">About</a></div>
+            <div class="link"><a href="#" onclick="loadContent('skills')">Skills</a></div>
+            <div class="link"><a href="#" onclick="loadContent('projects')">Projects</a></div>
+            <div class="link contact-btn"><a href="#" onclick="loadContent('contact')">Contact Us</a></div>
+        </div>
+
+        <i class="fa-solid fa-bars hamburg" onclick="hamburg()"></i>
+    </div>
+
+    <div class="dropdown">
+        <div class="links">
+            <a href="#" onclick="loadContent('home')">Home</a>
+            <a href="#" onclick="loadContent('about')">About</a>
+            <a href="#" onclick="loadContent('skills')">Skills</a>
+            <a href="#" onclick="loadContent('projects')">Projects</a>
+            <a href="#" onclick="loadContent('contact')">Contact Us</a>
+            <i class="fa-solid fa-xmark cancel" onclick="cancel()"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- SINGLE SECTION -->
+<section>
+    <div class="main-container">
+
+        <div class="image" data-aos="zoom-in-right" data-aos-duration="2500">
+            <img src="pic.png" alt="">
+        </div>
+
+        <div class="content" id="dynamic-content">
+            <!-- Dynamic content loads here -->
+        </div>
+
+    </div>
+</section>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+  AOS.init({offset:0});
+</script>
+
+<script>
+function loadContent(section) {
+    const content = document.getElementById("dynamic-content");
+
+    if(section === "home"){
+        content.innerHTML = `
+            <h1>Hey I'm <span>Vamsi</span></h1>
+            <div class="typewriter">I'm a <span></span></div>
+            <p>
+            I design and build scalable, high-performance backend systems using .NET, microservices, and cloud platforms.
+            </p>
+
+            <p>
+            I specialize in building reliable APIs, optimizing system performance, and implementing DevOps practices like CI/CD pipelines and automated deployments.
+            </p>
+
+            <p>
+            I focus on writing clean, maintainable code and delivering production-ready systems that scale efficiently.
+            </p>
+            <div class="social-links">
+                <a href="https://github.com/priyaavanigadda"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/vamsipriya-dotnet/"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+
+            <div class="btn">
+                <a href="Vamsi-Priya-Senior Software Developer.pdf" download>
+                <button>Download CV</button>
+            </div>
+        `;
+    }
+
+    if(section === "about"){
+        content.innerHTML = `
+            <h2>About Me</h2>
+
+            <p>
+            Senior .NET Developer with 8+ years of relavent experience building scalable backend systems, 
+            microservices, and cloud-native applications.
+            </p>
+
+            <div style="margin-top:20px;">
+                <p>✔ Specialized in high-performance APIs</p>
+                <p>✔ Experience with AWS & Azure</p>
+                <p>✔ Strong focus on clean architecture & DDD</p>
+                <p>✔ Passionate about DevOps & automation</p>
+            </div>
+        `;
+    }
+
+    if(section === "skills"){
+        content.innerHTML = `
+<h2>Skills</h2>
+
+<div class="skills-wrapper">
+
+    <div class="skills-group">
+        <h3>Backend</h3>
+        <p>C#, .NET 6/7/8/9, ASP.NET Core, LINQ, REST APIs</p>
+    </div>
+
+    <div class="skills-group">
+        <h3>Frontend</h3>
+        <p>TypeScript, React, Angular</p>
+    </div>
+
+    <div class="skills-group">
+        <h3>Architecture</h3>
+        <p>Microservices, Clean Architecture, Domain-Driven Design</p>
+    </div>
+
+    <div class="skills-group">
+        <h3>Cloud & DevOps</h3>
+        <p>AWS, Docker, CI/CD, Terraform</p>
+    </div>
+
+    <div class="skills-group">
+        <h3>Database & Tools</h3>
+        <p>SQL Server, PostgreSQL, Kafka, Elasticsearch, Git, GitHub</p>
+    </div>
+
+    <div class="skills-group">
+        <h3>Testing & Process</h3>
+        <p>xUnit, Agile (Scrum)</p>
+    </div>
+
+</div>
+        `;
+    }
+
+    if(section === "projects"){
+        content.innerHTML = `
+<h2>Projects</h2>
+
+<div style="margin-top:20px;">
+
+    <p><strong>Enterprise Campaign Management Platform</strong></p>
+    <p>✔ Built high-performance .NET APIs for large-scale campaign system</p>
+    <p>✔ Designed microservices architecture for scalability</p>
+    <p>✔ Handled large-volume contact processing & scheduling</p>
+    <p>✔ Improved API performance and reduced latency</p>
+    <p><em>Tech: .NET Core, Microservices, SQL Server, AWS, Docker</em></p>
+
+    <br>
+
+    <p><strong>Dialer & Campaign Optimization</strong></p>
+    <p>✔ Reduced API response time significantly</p>
+    <p>✔ Optimized database queries for large datasets</p>
+    <p>✔ Improved campaign throughput and efficiency</p>
+    <p><em>Impact: Better performance & scalability</em></p>
+
+    <br>
+
+    <p><strong>CI/CD & Deployment Automation</strong></p>
+    <p>✔ Built CI/CD pipelines using Azure DevOps</p>
+    <p>✔ Containerized applications using Docker</p>
+    <p>✔ Ensured reliable and smooth deployments</p>
+    <p><em>Tools: Azure DevOps, Docker</em></p>
+
+</div>
+        `;
+    }
+
+    if(section === "contact"){
+        content.innerHTML = `
+<h2>Contact</h2>
+<div class="contact-info">
+    <p>
+        <i class="fa-solid fa-envelope"></i>
+        vamsi.a.126@gmail.com
+    </p>
+
+    <p>
+        <i class="fa-solid fa-phone"></i>
+        +91-9620113516
+    </p>
+
+            <div class="social-links">
+                <a href="https://github.com/priyaavanigadda"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/vamsipriya-dotnet/"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+</div>
+        `;
+    }
+}
+
+// default load
+loadContent("home");
+
+function hamburg(){
+    const navbar = document.querySelector(".dropdown")
+    navbar.style.transform = "translateY(0px)"
+}
+
+function cancel(){
+    const navbar = document.querySelector(".dropdown")
+    navbar.style.transform = "translateY(-500px)"
+}
+</script>
+
+</body>
+</html>
